@@ -1,0 +1,15 @@
+# Rewrite engine
+RewriteEngine On
+
+# Redirect root access to landing.php
+RewriteRule ^$ landing.php [L]
+
+# Prevent direct access to session files
+RewriteRule \.session\.sql$ - [F]
+
+# Allow access to existing files and directories
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Prevent 404 for favicon and robots
+RewriteRule ^(favicon\.ico|robots\.txt)$ - [L]
